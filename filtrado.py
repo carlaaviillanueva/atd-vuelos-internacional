@@ -24,6 +24,9 @@ def filtrar_vuelos(vuelos, fecha=None):
 
         if not origen or not destino or not codigo:
             continue
+        
+        if vuelo.get("cs_flight_iata"):
+            continue
 
         if not isinstance(fecha_salida, str):
             continue

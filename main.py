@@ -8,7 +8,7 @@ AEROPUERTOS = ["VLC", "MAD", "BCN", "LHR", "CDG", "AMS", "FRA", "FCO"]
 CARPETA = "datos/raw"
 
 if __name__ == "__main__":
-    os.makedirs(CARPETA, exist_ok=True)
+    os.makedirs(CARPETA, exist_ok=False)
     sello = datetime.now().strftime("%Y%m%d_%H%M")
 
     for iata in AEROPUERTOS:
