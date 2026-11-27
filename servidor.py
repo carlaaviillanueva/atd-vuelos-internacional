@@ -111,21 +111,37 @@ if __name__ == "__main__":
         # Devuelve un socket NUEVO solo para hablar con ese cliente, y su dirección (IP, puerto).
         (socket_conexion, direccion) = socket_servidor.accept()
 
-        recibido = socket_conexion.recv(4096)   # como mucho 4096 bytes; una petición ocupa muy poco
-        recibido = recibido.decode()            # bytes -> texto
-        recibido = recibido.rstrip('\r\n')      # quita el salto de línea (necesario con Telnet)
-        print(f"Petición de {direccion[0]}: {recibido}")
+        try: 
 
-        respuesta = atender_peticion(recibido)
+            # Si un cliente envía bytes que no son texto o la conexión falla a mitad,
+            # se lanza una excepción. Sin el try, el servidor entero se cae y nadie
+            # más puede conectarse. Con el try, el error afecta solo a ese cliente.
 
-        # json.dumps convierte el diccionario en texto JSON; encode lo pasa a bytes.
-        # ensure_ascii=False mantiene las tildes.
-        mensaje = json.dumps(respuesta, ensure_ascii=False).encode()
+            recibido = socket_conexion.recv(4096)   # como mucho 4096 bytes; una petición ocupa muy poco
+            recibido = recibido.decode()            # bytes -> texto
+            recibido = recibido.rstrip('\r\n')      # quita el salto de línea (necesario con Telnet)
+            print(f"Petición de {direccion[0]}: {recibido}")
 
-        # [IA] sendall no aparece en el temario (allí se usa send). Lo propuso Claude (Claude Opus 5.5).
-        # send puede enviar solo una parte si el mensaje es largo (muchas conexiones);
-        # sendall repite el envío hasta que ha salido el mensaje entero.
-        socket_conexion.sendall(mensaje)
+            respuesta = atender_peticion(recibido)
+
+            # json.dumps convierte el diccionario en texto JSON; encode lo pasa a bytes.
+            # ensure_ascii=False mantiene las tildes.
+            mensaje = json.dumps(respuesta, ensure_ascii=False).encode()
+
+            # [IA] sendall no aparece en el temario (allí se usa send). Lo propuso Claude (Claude Opus 5.5).
+            # send puede enviar solo una parte si el mensaje es largo (muchas conexiones);
+            # sendall repite el envío hasta que ha salido el mensaje entero.
+            socket_conexion.sendall(mensaje)
+
+        except(UnicodeDecodeError, OSError) as e:
+
+             # UnicodeDecodeError: el cliente ha enviado bytes que no son texto UTF-8,
+            # así que decode() no puede convertirlos (lo provocamos con b'\xff\xfe').
+            # OSError: errores de red con los sockets, por ejemplo que el cliente
+            # se desconecte a mitad y sendall no pueda enviarle la respuesta.
+            # En los dos casos avisamos y seguimos: el error solo afecta a este cliente.
+            print(f"Error con {direccion[0]}: {type(e).__name__}")
+
 
         # Cerramos la conexión con este cliente (pero no el socket del servidor, que sigue escuchando).
         # Al cerrar, el cliente sabe que ya ha recibido toda la respuesta.
