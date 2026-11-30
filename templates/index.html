@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+    <meta charset='UTF-8'>
+    <title>Monitor Inteligente de Vuelos</title>
+</head>
+<body>
+
+    <h1>Monitor Inteligente de Vuelos</h1>
+    <p>Consulta vuelos y evalúa el riesgo de perder tu conexión.</p>
+</body>
+</html>
+
+<form method="POST">
+
+    <label for="origen">Aeropuerto de origen</label>
+    <select id="origen" name="origen" required>
+        <option value="">Selecciona un aeropuerto</option>
+        <option value="VLC">Valencia (VLC)</option>
+        <option value="MAD">Madrid (MAD)</option>
+        <option value="BCN">Barcelona (BCN)</option>
+        <option value="LHR">Londres (LHR)</option>
+        <option value="CDG">París (CDG)</option>
+        <option value="AMS">Ámsterdam (AMS)</option>
+        <option value="FRA">Frankfurt (FRA)</option>
+        <option value="FCO">Roma (FCO)</option>
+    </select>
+
+    <label for="destino">Aeropuerto de destino</label>
+    <select id="destino" name="destino" required>
+        <option value="">Selecciona un aeropuerto</option>
+        <option value="VLC">Valencia (VLC)</option>
+        <option value="MAD">Madrid (MAD)</option>
+        <option value="BCN">Barcelona (BCN)</option>
+        <option value="LHR">Londres (LHR)</option>
+        <option value="CDG">París (CDG)</option>
+        <option value="AMS">Ámsterdam (AMS)</option>
+        <option value="FRA">Frankfurt (FRA)</option>
+        <option value="FCO">Roma (FCO)</option>
+    </select>
+
+    <label for="fecha">Fecha del viaje</label>
+    <input type="date" id="fecha" name="fecha" required>
+
+    <button type="submit">Buscar vuelos</button>
+
+</form>

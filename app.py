@@ -28,5 +28,12 @@ def consultar(origen, destino, fecha, modo):
 @app.route('/', methods=['GET', 'POST'])
 def inicio():
     if request.method == 'POST':
-        print('Se ha enviado el formulario')
+        origen = request.form['origen']
+        destino = request.form['destino']
+        fecha = request.form['fecha']
+
+        resultado = consultar(oreigen, destino, fecha, 'GUARDADOS') #HAY QUE CAMBIAR EL 'GUARDADOS' AHORA ESTA PUESTO PARA NO GASTAR LLAMADAS A LA API
+
+        return render_template('index.html', resultado=resultado)
+
     return render_template('index.html')
