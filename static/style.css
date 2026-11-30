@@ -1,0 +1,88 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    color: #1e293b;
+    margin: 0;
+    padding: 40px;
+
+}
+
+h1 {
+    color: #163a5f;
+    text-align: center
+
+}
+
+p {
+    text-align: center;
+
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    box-sizing:border-box;
+
+}
+
+button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    background-color: #163a5f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+
+}
+
+button:hover {
+    background-color: #245783;
+
+}
+
+.vuelo-card {
+    list-style: none;
+    background-color: white;
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 12px;
+    border: 1px solid #dbe4ee;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+
+}
+
+.vuelo-card strong {
+    color: #163a5f;
+    font-size: 18px;
+
+}
+
+.vuelo-card p {
+    text-align:left;
+    margin: 10px 0 0;
+
+}
+
+ul {
+    padding: 0;
+    max-width: 550px;
+    margin: 20px auto;
+    
+}

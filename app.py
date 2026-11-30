@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request
 from socket import *
-import jsone
+import json
 
 app = Flask(__name__)   
 
@@ -32,8 +32,11 @@ def inicio():
         destino = request.form['destino']
         fecha = request.form['fecha']
 
-        resultado = consultar(oreigen, destino, fecha, 'GUARDADOS') #HAY QUE CAMBIAR EL 'GUARDADOS' AHORA ESTA PUESTO PARA NO GASTAR LLAMADAS A LA API
+        resultado = consultar(origen, destino, fecha, 'GUARDADOS') #HAY QUE CAMBIAR EL 'GUARDADOS' AHORA ESTA PUESTO PARA NO GASTAR LLAMADAS A LA API
 
         return render_template('index.html', resultado=resultado)
 
-    return render_template('index.html')
+    return render_template('index.html', resultado=None)
+
+if __name__ == "__main__":
+    app.run(debug=True)

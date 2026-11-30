@@ -1,15 +1,18 @@
+#COMO NO HEMOS TRABAJADO CON HTML ESTO ES UN BLOQUE DE IA, LA IA NOS HA IDO AYUDANDO PERO LO HEMOS ENTENDIDO TODO
+
 <!DOCTYPE html>
 <html lang='es'>
+
 <head>
     <meta charset='UTF-8'>
     <title>Monitor Inteligente de Vuelos</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
     <h1>Monitor Inteligente de Vuelos</h1>
     <p>Consulta vuelos y evalúa el riesgo de perder tu conexión.</p>
-</body>
-</html>
 
 <form method="POST">
 
@@ -45,3 +48,24 @@
     <button type="submit">Buscar vuelos</button>
 
 </form>
+
+{% if resultado %}
+    <h2>Resultados de la búsqueda</h2>
+
+
+    <h3>Vuelos directos</h3>
+    <p>Total de vuelos directos: {{resultado.directos | length }}</p>
+
+<ul>
+    {% for vuelo in resultado.directos %}
+    <li class="vuelo-card">
+        <strong>{{ vuelo.vuelo }}</strong>
+        <p>Salida: {{ vuelo.salida }}</p>
+        <p>Llegada: {{ vuelo.llegada }}</p>
+    </li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+</body>
+</html>
