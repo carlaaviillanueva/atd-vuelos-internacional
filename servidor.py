@@ -28,6 +28,9 @@ def resumir_vuelo(vuelo):
     """Del diccionario enorme que da la API, nos quedamos solo con lo que ve el usuario."""
     return {
         "vuelo": vuelo.get("flight_iata"),
+        "compañia": vuelo.get("airline_iata"),
+        "origen": vuelo.get("dep_iata"),
+        "destino": vuelo.get("arr_iata"),
         "salida": vuelo.get("dep_time"),     # hora local del aeropuerto de salida
         "llegada": vuelo.get("arr_time"),    # hora local del aeropuerto de llegada
     }

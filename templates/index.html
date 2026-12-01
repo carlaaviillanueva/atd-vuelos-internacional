@@ -27,6 +27,9 @@
         <option value="AMS">Ámsterdam (AMS)</option>
         <option value="FRA">Frankfurt (FRA)</option>
         <option value="FCO">Roma (FCO)</option>
+        <option value="MUC">Munich (MUC)</option>
+        <option value="ZRH">Zurich (ZRH)</option>
+        <option value="IST">Estambul (IST)</option>
     </select>
 
     <label for="destino">Aeropuerto de destino</label>
@@ -40,6 +43,9 @@
         <option value="AMS">Ámsterdam (AMS)</option>
         <option value="FRA">Frankfurt (FRA)</option>
         <option value="FCO">Roma (FCO)</option>
+        <option value="MUC">Munich (MUC)</option>
+        <option value="ZRH">Zurich (ZRH)</option>
+        <option value="IST">Estambul (IST)</option>
     </select>
 
     <label for="fecha">Fecha del viaje</label>
@@ -59,12 +65,87 @@
 <ul>
     {% for vuelo in resultado.directos %}
     <li class="vuelo-card">
+    <div class="vuelo-cabecera">
         <strong>{{ vuelo.vuelo }}</strong>
-        <p>Salida: {{ vuelo.salida }}</p>
-        <p>Llegada: {{ vuelo.llegada }}</p>
-    </li>
+        <span>Vuelo directo</span>
+    </div>
+
+     <p class="compania">Compañía: {{ vuelo["compañia"] or "No disponible" }}</p>
+
+    <div class="ruta-vuelo">
+        <div class="punto-vuelo">
+            <strong>{{ vuelo.salida.split(' ')[1] }}</strong>
+            <p>{{ vuelo.origen }} · Salida</p>
+        </div>
+
+        <div class="linea-vuelo">
+            <div></div>
+            <span>✈</span>
+        </div>
+
+        <div class="punto-vuelo">
+            <strong>{{ vuelo.llegada.split(' ')[1] }}</strong>
+            <p>{{ vuelo.destino }} · Llegada</p>
+        </div>
+    </div>
+
+    <p class="fecha-vuelo">{{ vuelo.salida.split(' ')[0] }}</p>
+
+</li>
     {% endfor %}
 </ul>
+
+<h3>Vuelos con conexión</h3>
+
+<p>Total de conexiones: {{ resultado.conexiones | length }}</p>
+
+<u1>
+    {% for conexion in resultado.conexiones %}
+    <li class="vuelo-card">
+
+        <strong>{{ conexion.primer_vuelo.vuelo }}</strong>
+        <p>Primer vuelo</p>
+
+        <p>
+            {{ conexion.primer_vuelo.origen }}
+            → {{ conexion.escala }}
+        </p>
+
+        <p>
+            Salida: {{conexion.primer_vuelo.salida }}
+        </p>
+
+        <p>
+            Llegada: {{conexion.primer_vuelo.llegada }}
+        </p>
+
+        <hr>
+
+        <p>Escala en {{ conexion.escala }}</p>
+        <p>Tiempo de escala: {{conexion.minutos_escala }} minutos</p>
+
+        <hr>
+
+        <strong>{{ conexion.segundo_vuelo.vuelo }}</strong>
+        <p>Segundo vuelo</p>
+
+        <p>
+            {{conexion.segundo_vuelo.origen }}
+            → {{conexion.segundo_vuelo.destino }}
+        </p>
+
+        <p>
+            Salida: {{ conexion.segundo_vuelo.salida }}
+        </p>
+
+        <p>
+            Llegada: {{ conexion.segundo_vuelo.llegada }}
+        </p>
+
+        <p>Riesgo: {{ conexion.riesgo }}</p>
+    </li>
+    {% endfor %}
+</u1>
 {% endif %}
 
 </body>

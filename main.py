@@ -4,7 +4,7 @@ import time
 from datetime import datetime
 from adquisicion import obtener_vuelos
 
-AEROPUERTOS = ["VLC", "MAD", "BCN", "LHR", "CDG", "AMS", "FRA", "FCO"]      
+AEROPUERTOS = ["VLC", "MAD", "BCN", "LHR", "CDG", "AMS", "FRA", "FCO", "MUC", "ZRH", "IST"]      
 CARPETA = "datos/raw"
 
 if __name__ == "__main__":
