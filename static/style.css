@@ -97,6 +97,7 @@ button:hover {
     border-radius: 12px;
     border: 1px solid #dbe4ee;
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    width: 100%;
 
 }
 
@@ -114,7 +115,7 @@ button:hover {
 
 ul {
     padding: 0;
-    max-width: 550px;
+    max-width: 1200px;
     margin: 20px auto;
     
 }
@@ -229,4 +230,108 @@ ul {
 .resumen-card strong {
     color: #163a5f;
     font-size: 28px;
+}
+
+.seccion-vuelos {
+    max-width: 1200px;
+    margin: 40px auto 15px;
+    padding:0 20px;
+
+}
+
+.seccion-vuelos h3 {
+    color: #163a5f;
+    font-size: 23px;
+    margin: 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #dbe4ee;
+
+}
+
+.vuelo-card {
+    max-width: 100%;
+    margin: 20px 0;
+    padding: 25px;
+    border-radius: 14px;
+    border: 1px solid #dbe4ee;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+
+}
+
+.vuelo-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.09);
+
+}
+
+.vuelo-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.vuelo-cabecera strong {
+    font-size: 20px;
+    color: #163a5f;
+
+}
+
+.vuelo-cabecera .compañia {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 5px;
+
+}
+
+.etiqueta-directo {
+    background-color: #e3edf9;
+    color: #163a5f;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight:bold;
+
+}
+
+.ruta-vuelo {
+    display: grid;
+    grid-template-columns: 140px 1fr 140px;
+    align-items: center;
+    justify-content: start;
+    gap: 15px;
+    margin: 30px 0;
+    width: 100%;
+    
+}
+
+.punto-vuelo strong {
+    font-size: 22px;
+    color: #163a5f;
+
+}
+
+.punto-vuelo p {
+    color: #64748b;
+    font-size: 14px;
+
+}
+
+.linea-vuelo {
+    position: relative;
+    border-top: 2px solid #cbd5e1;
+    text-align: center;
+
+}
+
+.linea-vuelo span {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 0 12px;
+    font-size: 23px;
+
 }

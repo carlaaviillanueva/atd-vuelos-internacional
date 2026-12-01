@@ -91,17 +91,22 @@
         </div>
     
     </div>
-    <h3>✈ Vuelos directos</h3>
+    <div class="seccion-vuelos">
+        <h3>Vuelos directos</h3>
+    </div>
 
 <ul>
     {% for vuelo in resultado.directos %}
     <li class="vuelo-card">
     <div class="vuelo-cabecera">
-        <strong>{{ vuelo.vuelo }}</strong>
-        <span>Vuelo directo</span>
-    </div>
+        <div>
+            <strong>{{ vuelo.vuelo }}</strong>
+            <p class="compañia">{{ vuelo["compañia"] or "Compañía no disponible" }}</p>
+        </div>
 
-     <p class="compania">Compañía: {{ vuelo["compañia"] or "No disponible" }}</p>
+        <span class="etiqueta-directo">DIRECTO</span>
+
+    </div>
 
     <div class="ruta-vuelo">
         <div class="punto-vuelo">
@@ -126,9 +131,9 @@
     {% endfor %}
 </ul>
 
-<h3>Vuelos con conexión</h3>
-
-<p>Total de conexiones: {{ resultado.conexiones | length }}</p>
+<div class="seccion-vuelos">
+    <h3>Vuelos con conexión</h3>
+</div>
 
 <u1>
     {% for conexion in resultado.conexiones %}
