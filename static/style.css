@@ -1,3 +1,35 @@
+.hero {
+    background-image: linear-gradient(
+        rgba(10, 35, 70, 0.35),
+        rgba(10, 35, 70, 0.35)
+    ), url("avion.jpg");
+
+    background-size: cover;
+    background-position: center;
+    padding: 45px;
+    border-radius: 18px;
+    min-height: 330px;
+
+}
+
+.hero-texto {
+    text-align: center;
+    color: white;
+
+}
+
+.hero-texto h1 {
+    color: white;
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.hero.texto p {
+    color: white;
+    font-size: 17px;
+
+}
+
 body {
     font-family: Arial, sans-serif;
     background-color: #f0f4f8;
@@ -121,4 +153,80 @@ ul {
     z-index: 2;
     display: block;
 
+}
+
+.buscador {
+    background-color: white;
+    max-width: 1000px;
+    margin: 35px auto 0;
+    padding: 25px;
+    border-radius: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 20px;
+    align-items: end;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+
+}
+
+.campo {
+    min-width: 0;
+
+}
+
+.buscador label {
+    margin-top: 0;
+
+}
+
+.buscador button {
+    width: auto;
+    margin-top: 0;
+    white-space: nowrap;
+
+}
+
+.resultados-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    margin: 35px 40px;
+}
+
+.titulo-resultados h2 {
+    color: #163a5f;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.titulo-resultados p {
+    text-align: left;
+    color: #64748b;
+    margin: 0;
+}
+
+.resumen-resultados {
+    display: flex;
+    gap: 15px;
+}
+
+.resumen-card {
+    background-color: #e3edf9;
+    padding: 18px 25px;
+    border-radius: 12px;
+    min-width: 150px;
+    text-align: center;
+}
+
+.resumen-card span {
+    display: block;
+    color: #163a5f;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.resumen-card strong {
+    color: #163a5f;
+    font-size: 28px;
 }
