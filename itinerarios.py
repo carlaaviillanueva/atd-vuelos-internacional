@@ -9,7 +9,7 @@ from adquisicion import obtener_vuelos
 from filtrado import filtrar_vuelos, buscar_vuelos_directos, buscar_conexiones
 
 CARPETA = "datos/raw"
-AEROPUERTOS = ["VLC", "MAD", "BCN", "LHR", "CDG", "AMS", "FRA", "FCO", "MUC", "ZRH", "IST"]
+AEROPUERTOS = ["VLC", "MAD", "BCN", "LHR", "CDG", "AMS", "FRA", "FCO", "MUC", "ZRH", "IST", "LIS"]
 
 
 def cargar_datos():

@@ -335,3 +335,90 @@ ul {
     font-size: 23px;
 
 }
+
+.ruta-conexion {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.tramo {
+    display: grid;
+    grid-template-columns: 140px 1fr 140px;
+    align-items: center;
+    gap: 20px;
+}
+
+.info-escala {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #f0f4f8;
+    padding: 12px 18px;
+    border-radius: 8px;
+    width: fit-content;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.info-escala strong {
+    color: #163a5f;
+}
+
+.info-escala span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.riesgo-conexion {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+
+}
+
+.riesgo-bajo {
+    background-color: #cdfce7;
+    color: #15803d;
+
+}
+
+.riesgo-medio {
+    background-color: #ffedd5;
+    color: #c2410c;
+
+}
+
+.riesgo-alto {
+    background-color: #fee2e2;
+    color: #b91c1c;
+
+}
+
+/* IDENTIFICACIÓN DE LOS DOS VUELOS */
+
+.cabecera-conexion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.identificacion-vuelo strong {
+    color: #163a5f;
+    font-size: 20px;
+}
+
+.identificacion-vuelo p {
+    text-align: left;
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.identificacion-vuelo span {
+    color: #64748b;
+    font-size: 13px;
+}
