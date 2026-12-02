@@ -34,6 +34,9 @@ def inicio():
 
         resultado = consultar(origen, destino, fecha, 'GUARDADOS') #HAY QUE CAMBIAR EL 'GUARDADOS' AHORA ESTA PUESTO PARA NO GASTAR LLAMADAS A LA API
 
+        if resultado['ok'] and not resultado['directos'] and not resultado['conexiones']:
+            resultado = consultar(origen, destino, fecha, 'DESCARGAR')
+
         return render_template('index.html', resultado=resultado)
 
     return render_template('index.html', resultado=None)
