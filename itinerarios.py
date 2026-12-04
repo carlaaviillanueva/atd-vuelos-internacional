@@ -30,10 +30,10 @@ def cargar_datos():
             continue
         # El nombre lleva la fecha como 20261124_1047. Al compararlos como texto,
         # el "mayor" es el más reciente, así que max() nos da el último archivo.
-        ultimo = max(archivos)
+        for archivo in archivos:
         # json.load lee el archivo y lo convierte en una lista de diccionarios (práctica L4).
-        with open(ultimo, "r", encoding="utf-8") as f:
-            vuelos.extend(json.load(f))   # extend añade todos los vuelos del archivo a la lista
+            with open(archivo, "r", encoding="utf-8") as f:
+                vuelos.extend(json.load(f))   # extend añade todos los vuelos del archivo a la lista
     return vuelos
 
 
