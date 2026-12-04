@@ -24,7 +24,7 @@
     margin-bottom: 12px;
 }
 
-.hero.texto p {
+.hero-texto p {
     color: white;
     font-size: 17px;
 
@@ -421,4 +421,22 @@ ul {
 .identificacion-vuelo span {
     color: #64748b;
     font-size: 13px;
+}
+
+.escala-concreta {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #dbe4ee;
+
+}
+
+.escala-concreta p {
+    grid-column: 1 / -1;
+    text-align: left;
+    color: #64748b;
+    margin: 0;
+
 }
